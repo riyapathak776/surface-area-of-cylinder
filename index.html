@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cylinder Surface Area Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Surface Area of Cylinder</h2>
+    <input type="number" id="radius" placeholder="Enter radius (r)" required>
+    <input type="number" id="height" placeholder="Enter height (h)" required>
+    <button onclick="calculateSurfaceArea()">Calculate</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function calculateSurfaceArea() {
+      let r = document.getElementById("radius").value;
+      let h = document.getElementById("height").value;
+
+      if (r <= 0 || h <= 0) {
+        document.getElementById("result").innerText = "Please enter valid positive values!";
+        return;
+      }
+
+      // Formula: Surface Area = 2πr(h + r)
+      let surfaceArea = 2 * Math.PI * r * (parseFloat(h) + parseFloat(r));
+
+      document.getElementById("result").innerText =
+        "Surface Area = " + surfaceArea.toFixed(2) + " square units";
+    }
+  </script>
+</body>
+</html>
